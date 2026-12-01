@@ -20,12 +20,26 @@ npm.cmd --prefix frontend run build
 
 Open [the app](http://127.0.0.1:8000) or [the API docs](http://127.0.0.1:8000/docs). For React development, leave FastAPI running and run `npm.cmd --prefix frontend run dev` in a second terminal; Vite proxies `/api` to FastAPI.
 
+## Streamlit assignment demo
+
+The Streamlit version uses the same sample checklist and chat rules with a different interface. It does not support filename matching or file uploads.
+
+To run it locally after installing `requirements.txt`:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
+```
+
+For Streamlit Community Cloud, commit and push the changes, select this repository and branch, and set **Main file path** to `streamlit_app.py`. The cloud service installs `requirements.txt`; the checked-in `Claim Checklist Assistant.html` is also required by the catalog.
+
+This is a public demonstration, not a secure claims service. Do not enter real names, personal identifiers, account numbers, medical details, or other sensitive information. Claim details and chat questions are sent to the server and kept in the current Streamlit session; refreshing or starting over clears the session. The prototype has no authentication and does not guarantee claim approval.
+
 ## How it works
 
 - At startup, FastAPI creates a read-only, in-memory SQLite catalog with the original HTML and its SHA-256 digest, 29 document specifications and their sample rules, six warnings, a route explainer, and an FTS5 search index. The checked-in seed is the auditable mapping from the prototype to structured rules; editing the HTML does not automatically change the mapped rules.
 - The checklist engine evaluates structured claim details against SQLite predicates and keeps required and suggested documents separate. Unknown fields do not trigger rules that require them. The rupee and deadline thresholds follow the executable HTML prototype; dates use the India calendar. Readiness measures marked documents, not insurer approval.
 - Chat retrieves curated passages using exact rule IDs or SQLite FTS5/BM25 and assembles deterministic, citation-backed answers. It uses no LLM, embedding service or external data source. It cannot change claim details or mark documents; users confirm intake choices and checklist state in the interface. The UI shows the server's answer instructions.
-- The browser keeps claim state and chat history in memory, sends claim inputs and questions to local FastAPI for evaluation, and sends only rule IDs for marked documents. File contents and filenames never leave the browser. Refresh or **Start over** clears the session. Do not enter real identifiers or medical details. The prototype has no authentication and is intended for loopback use, not public deployment.
+- In the React version, the browser keeps claim state and chat history in memory, sends claim inputs and questions to local FastAPI for evaluation, and sends only rule IDs for marked documents. File contents and filenames never leave the browser. Refresh or **Start over** clears the session. Do not enter real identifiers or medical details. The prototype has no authentication; use it only with fictional examples.
 
 ## Validate
 

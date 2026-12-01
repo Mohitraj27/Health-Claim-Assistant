@@ -139,21 +139,23 @@ function Assistant({ reset }) {
 
   return <>
     <header><div className="wrap header-inner">
-      <div><h1>Claim checklist assistant</h1><p>Answer a few questions about your health policy and claim. Build a document checklist and see what is still missing.</p></div>
-      <span className="pill">Prototype · sample rules · health insurance</span>
+      <div><h1>Claim Checklist Assistant</h1><p>Answer a few questions about your health policy and claim. Build a document checklist and see what is still missing.</p></div>
+      <span className="pill">Prototype · sample rules · Health Insurance</span>
     </div></header>
     <main className="wrap grid">
       <section className="pane chat" aria-label="Assistant conversation">
-        <div className="chat-head"><span className="avatar" aria-hidden="true">✓</span><div><strong>Claim assistant</strong><small>Health insurance · India</small></div>
+        <div className="chat-head"><span className="avatar" aria-hidden="true">✓</span><div><strong>Claim assistant</strong><small>Health Insurance · India</small></div>
           <button type="button" className="button" onClick={reset}>Start over</button></div>
         <div className="log" ref={log} role="log" aria-live="polite">
           {messages.map((entry, index) => <div key={index} className={`message ${entry.user ? 'user' : 'bot'}`} role={entry.error ? 'alert' : undefined}>
+            <span className="message-author">{entry.user ? 'You' : 'Assistant'}</span>
             <div>{entry.text}</div>
             {!!entry.citations?.length && <details><summary>Sources ({entry.citations.length})</summary><ul>{entry.citations.map(c => <li key={c.id}><b>{c.id}</b> {c.title} — {c.source}</li>)}</ul></details>}
           </div>)}
           {asking && <div className="message bot">Looking up sample rules…</div>}
         </div>
         <div className="quick">
+          {step?.options && <span className="quick-label">{step.key === 'flags' ? 'Select all that apply' : 'Choose an option'}</span>}
           {step?.options?.map(([value, label]) => <button key={value} type="button" className="chip" disabled={asking}
             aria-pressed={step.key === 'flags' ? picks.includes(value) : undefined}
             onClick={() => step.key === 'flags' ? setPicks(prior => prior.includes(value) ? prior.filter(x => x !== value) : [...prior, value]) : choose(value, label)}>{label}</button>)}

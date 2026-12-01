@@ -1,5 +1,5 @@
 export const steps = [
-  { key: 'policy', question: 'Hi! What kind of health insurance policy is it?', options: [['individual', 'Individual'], ['floater', 'Family floater'], ['group', 'Group / employer'], ['senior', 'Senior citizen']] },
+  { key: 'policy', question: 'Hi! What kind of Health Insurance policy is it?', options: [['individual', 'Individual'], ['floater', 'Family floater'], ['group', 'Group / employer'], ['senior', 'Senior citizen']] },
   { key: 'patient', question: 'Who was treated?', options: [['self', 'Me (the proposer)'], ['spouse', 'Spouse'], ['child', 'Child'], ['parent', 'Parent']] },
   { key: 'route', question: 'Is this a cashless claim or a reimbursement claim?', options: [['cashless', 'Cashless'], ['reimb', 'Reimbursement']] },
   { key: 'admission', question: 'What kind of hospitalisation was it?', options: [['planned', 'Planned'], ['emergency', 'Emergency'], ['daycare', 'Day-care procedure']] },

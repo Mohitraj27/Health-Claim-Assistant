@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "build:streamlit": "vite build --mode streamlit --outDir streamlit_build --base ./",
     "test": "node --test"
   },
   "dependencies": {
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "streamlit-component-lib": "^2.0.0"
   },
   "devDependencies": {
     "vite": "7.3.6"

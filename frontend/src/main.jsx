@@ -4,6 +4,10 @@ import { indiaDate, matchFilename, nextStep, parseAmount } from './claim.js';
 import './style.css';
 
 async function api(path, payload, signal) {
+  if (import.meta.env.MODE === 'streamlit') {
+    const { streamlitApi } = await import('./streamlit.js');
+    return streamlitApi(path, payload, signal);
+  }
   const response = await fetch(`/api/${path}`, payload
     ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal }
     : { signal });

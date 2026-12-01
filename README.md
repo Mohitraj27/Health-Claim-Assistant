@@ -22,7 +22,7 @@ Open [the app](http://127.0.0.1:8000) or [the API docs](http://127.0.0.1:8000/do
 
 ## Streamlit assignment demo
 
-The Streamlit version uses the same sample checklist and chat rules with a different interface. It does not support filename matching or file uploads.
+The Streamlit version embeds the same React interface and uses the same sample checklist and chat rules. Filename matching runs in the browser; file contents and filenames are not uploaded.
 
 To run it locally after installing `requirements.txt`:
 
@@ -30,9 +30,9 @@ To run it locally after installing `requirements.txt`:
 .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
-For Streamlit Community Cloud, commit and push the changes, select this repository and branch, and set **Main file path** to `streamlit_app.py`. The cloud service installs `requirements.txt`; the checked-in `Claim Checklist Assistant.html` is also required by the catalog.
+For Streamlit Community Cloud, commit and push the changes, select this repository and branch, and set **Main file path** to `streamlit_app.py`. The cloud service installs `requirements.txt`; the checked-in `Claim Checklist Assistant.html` and `frontend/streamlit_build` are also required. After editing the React interface, rebuild the Streamlit component with `npm.cmd --prefix frontend run build:streamlit` and commit the updated build.
 
-This is a public demonstration, not a secure claims service. Do not enter real names, personal identifiers, account numbers, medical details, or other sensitive information. Claim details and chat questions are sent to the server and kept in the current Streamlit session; refreshing or starting over clears the session. The prototype has no authentication and does not guarantee claim approval.
+This is a public demonstration, not a secure claims service. Do not enter real names, personal identifiers, account numbers, medical details, or other sensitive information. Claim details and chat questions are sent to the server for evaluation. Refreshing or starting over clears the interface. The prototype has no authentication and does not guarantee claim approval.
 
 ## How it works
 

@@ -95,7 +95,7 @@ async def lifespan(app: FastAPI):
         app.state.catalog.close()
 
 
-app = FastAPI(title="Health Claim Checklist Assistant", lifespan=lifespan)
+app = FastAPI(title="Loan Repayment Calculator", lifespan=lifespan)
 
 
 @app.exception_handler(RequestValidationError)
@@ -236,17 +236,17 @@ def respond(db: sqlite3.Connection, payload: Question, today: date) -> Answer:
     return Answer(answer="\n\n".join([*passages, NOTE]), citations=citations)
 
 
-@app.get("/api/instructions")
+@app.get("/api/instructions", include_in_schema=False)
 async def instructions() -> list[str]:
     return ANSWER_POLICY
 
 
-@app.post("/api/checklist")
+@app.post("/api/checklist", include_in_schema=False)
 async def checklist(payload: Evaluation, request: Request) -> Checklist:
     return evaluate(request.app.state.catalog, payload, datetime.now(INDIA).date())
 
 
-@app.post("/api/chat")
+@app.post("/api/chat", include_in_schema=False)
 async def chat(payload: Question, request: Request) -> Answer:
     return respond(request.app.state.catalog, payload, datetime.now(INDIA).date())
 

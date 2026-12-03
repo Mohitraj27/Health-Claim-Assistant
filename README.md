@@ -1,10 +1,16 @@
-# Health Claim Checklist Assistant
+# Loan Repayment Calculator
 
-A local prototype for Indian health insurance claims. Work through the guided chat, use the category tabs to check off your documents, and ask questions such as “Do I need a cancelled cheque?”, “What’s missing?” or “Explain R23”. Warning summaries can be expanded for details.
+A browser-based calculator for reducing-balance loans. Enter a loan amount, annual rate, term, repayment frequency and first payment date to see the installment, interest, payoff date and complete schedule. The design and calculation rules are documented in [Loan Repayment Calculator Design and Logic.docx](<./Loan Repayment Calculator Design and Logic.docx>).
 
-Once the claim questions are complete and all required documents are marked received, a dismissible confirmation appears. It does not indicate insurer approval.
+Use **Loan details** to show or hide the sidebar. Under **Export results**, copy the schedule as CSV or the scenario as JSON, or choose either format and select **Download** to save a file. On small screens, select **Hide** to return to the dashboard. **Overview** shows the repayment summary, balance chart and saved scenarios in one view. Save, compare, load or delete versions beside the chart (below it on phones). Long comparisons scroll inside their card without moving the overview. Switch to **Revisions** or **Schedule** without changing your scenario.
 
-**Rule source:** [Claim Checklist Assistant.html](<./Claim Checklist Assistant.html>). This implementation uses only the HTML sample, not the Word implementation checklist. Sample requirements, timing and readiness are not coverage determinations. Confirm them against your insurer's actual policy.
+The cost breakdown shows principal, interest and the upfront fee as percentages of the total. In **Your payoff journey**, switch between outstanding balance, cumulative interest and cumulative repayments to compare the current and original plans. Repayments include prepayments but exclude the upfront fee. Below the graph, two bars compare the principal share of the first and last regular payments, excluding extra prepayments.
+
+Add rate changes, prepayments or a new installment at a chosen installment number to explore how your plan changes. Rate changes and prepayments can either keep the installment or keep the end date. Compare the revised plan with the original chart, save and compare versions, undo or redo scenario changes, and copy the schedule as CSV or the scenario as JSON. If clipboard access is blocked, the app provides the text for manual copying.
+
+Action confirmations, warnings and errors appear as dismissible toasts below the notification bell at the top right. Open **Notifications** in the header to review messages from this visit, newest first. Clearing the list does not change your loan.
+
+Calculations run locally in the browser. The current scenario and saved versions are kept in browser localStorage when available; if storage is blocked, they last only until the page is reloaded or closed. Storage is unencrypted and specific to the browser and device, so avoid sensitive details on shared devices. The app does not upload calculator inputs.
 
 ## Run on Windows
 
@@ -18,28 +24,28 @@ npm.cmd --prefix frontend run build
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Open [the app](http://127.0.0.1:8000) or [the API docs](http://127.0.0.1:8000/docs). For React development, leave FastAPI running and run `npm.cmd --prefix frontend run dev` in a second terminal; Vite proxies `/api` to FastAPI.
+Open [the app](http://127.0.0.1:8000). For frontend development, run `npm.cmd --prefix frontend run dev`; the calculator does not need a backend API.
 
-## Streamlit assignment demo
+The existing claim-checklist API remains available for compatibility with the earlier prototype, but is not used by the calculator.
 
-The Streamlit version embeds the same React interface and uses the same sample checklist and chat rules. Filename matching runs in the browser; file contents and filenames are not uploaded.
+## Streamlit demo
 
-To run it locally after installing `requirements.txt`:
+After installing `requirements.txt`, run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
-For Streamlit Community Cloud, commit and push the changes, select this repository and branch, and set **Main file path** to `streamlit_app.py`. The cloud service installs `requirements.txt`; the checked-in `Claim Checklist Assistant.html` and `frontend/streamlit_build` are also required. After editing the React interface, rebuild the Streamlit component with `npm.cmd --prefix frontend run build:streamlit` and commit the updated build.
+For Streamlit Community Cloud, select this repository and branch and set **Main file path** to `streamlit_app.py`. The checked-in `frontend/streamlit_build` is required. After editing the React interface or engine, rebuild it with `npm.cmd --prefix frontend run build:streamlit` and commit the updated build.
 
-This is a public demonstration, not a secure claims service. Do not enter real names, personal identifiers, account numbers, medical details, or other sensitive information. Claim details and chat questions are sent to the server for evaluation. Refreshing or starting over clears the interface. The prototype has no authentication and does not guarantee claim approval.
+## Calculation assumptions
 
-## How it works
-
-- At startup, FastAPI creates a read-only, in-memory SQLite catalog with the original HTML and its SHA-256 digest, 29 document specifications and their sample rules, six warnings, a route explainer, and an FTS5 search index. The checked-in seed is the auditable mapping from the prototype to structured rules; editing the HTML does not automatically change the mapped rules.
-- The checklist engine evaluates structured claim details against SQLite predicates and keeps required and suggested documents separate. Unknown fields do not trigger rules that require them. The rupee and deadline thresholds follow the executable HTML prototype; dates use the India calendar. Readiness measures marked documents, not insurer approval.
-- Chat retrieves curated passages using exact rule IDs or SQLite FTS5/BM25 and assembles deterministic, citation-backed answers. It uses no LLM, embedding service or external data source. It cannot change claim details or mark documents; users confirm intake choices and checklist state in the interface. The UI shows the server's answer instructions.
-- In the React version, the browser keeps claim state and chat history in memory, sends claim inputs and questions to local FastAPI for evaluation, and sends only rule IDs for marked documents. File contents and filenames never leave the browser. Refresh or **Start over** clears the session. Do not enter real identifiers or medical details. The prototype has no authentication; use it only with fictional examples.
+- The nominal annual rate is divided by 12, 26 or 4 for monthly, fortnightly or quarterly payments. A term that does not contain a whole number of periods is rounded up to the next period.
+- Formula installments are rounded up to 0.01 and interest is rounded to 0.01 each period. A revised installment may be adjusted to preserve the actual end date; if cent precision makes that impossible, the app shows a note. The last installment settles the remaining balance. Calendar-month dates retain the original day where possible; fortnightly dates advance by 14 days.
+- Prepayments are made after the regular installment and cannot exceed the remaining balance. Revisions on the same installment apply in rate, new installment, then prepayment order. A revision after payoff has no effect.
+- The upfront processing fee is shown separately and is excluded from total repaid and interest. The currency changes formatting only; it does not convert amounts.
+- A schedule is capped at 1,200 installments. If a changed rate or installment cannot cover interest, the app shows a warning and applies the safeguards described in the design document.
+- Estimates assume payments are on time and exclude daily interest, penalties, taxes, APR and insurance. Confirm actual terms and amounts with your lender.
 
 ## Validate
 
@@ -48,4 +54,5 @@ This is a public demonstration, not a secure claims service. Do not enter real n
 .\.venv\Scripts\python.exe -m pytest -q
 npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run build:streamlit
 ```

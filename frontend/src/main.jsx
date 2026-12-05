@@ -273,6 +273,7 @@ function App() {
   const [tab, setTab] = useState('Overview');
   const [detailsOpen, setDetailsOpen] = useState(() => window.matchMedia(WIDE_LAYOUT).matches);
   const [scheduleView, setScheduleView] = useState('year');
+  const [downloadFormat, setDownloadFormat] = useState('csv');
   const detailsToggle = useRef(null);
   const [stored] = useState(readStoredData);
   const [history, setHistory] = useState(() => ({ past: [], present: stored.scenario, future: [] }));
@@ -289,8 +290,6 @@ function App() {
     const entry = { id: ++nextNotification.current, type, message, time: new Date() };
     setNotifications(current => [...current, entry]);
   }, []);
-  const [manualCopy, setManualCopy] = useState(null);
-  const [downloadFormat, setDownloadFormat] = useState('csv');
   const scenario = history.present;
   const lastId = useRef(Date.now());
 
@@ -479,18 +478,6 @@ function App() {
     notify('info', `Download requested: ${link.download}`);
   }
 
-  async function copyText(label, text) {
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(text);
-      setManualCopy(null);
-      notify('success', `${label} copied to the clipboard.`);
-    } catch {
-      setManualCopy({ label, text });
-      notify('error', `Clipboard access was blocked. Use the manual ${label.toLowerCase()} field under Export results.`);
-    }
-  }
-
   const interestDifference = result && Math.round((original.interest - result.interest) * 100) / 100;
   const periodDifference = result && original.n - result.n;
   const costParts = result ? [
@@ -552,10 +539,6 @@ function App() {
           title="Ctrl+Shift+Z">Redo</button><small>Up to 100 changes</small></div>
         <section className="export-card" aria-labelledby="export-title">
           <h2 id="export-title">Export results</h2>
-          <div className="export-actions"><button type="button" className="button" disabled={!result}
-            onClick={() => copyText('Schedule CSV', scheduleCSV(result))}>Copy schedule CSV</button>
-            <button type="button" className="button" disabled={!result}
-              onClick={() => copyText('Scenario JSON', scenarioJSON(scenario.inp, scenario.events, result))}>Copy scenario JSON</button></div>
           <div className="export-download">
             <label className="field">
               <select value={downloadFormat} onChange={event => setDownloadFormat(event.target.value)}>
@@ -563,9 +546,6 @@ function App() {
               </select></label>
             <button type="button" className="button primary" disabled={!result} onClick={downloadResults}>Download</button>
           </div>
-          {manualCopy && <div className="manual-copy"><label htmlFor="manual-copy">Copy {manualCopy.label} manually</label>
-            <textarea id="manual-copy" readOnly value={manualCopy.text} onFocus={event => event.target.select()} />
-            <button type="button" className="text-button" onClick={() => setManualCopy(null)}>Close</button></div>}
         </section>
       </aside>
 

@@ -64,7 +64,7 @@ button { cursor: pointer; }
 .dashboard-panel > .notice.error { margin: 0 0 10px; }
 .pane { padding: clamp(16px, 2vw, 28px); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 30px -23px #05283075; }
 .eyebrow { display: block; color: var(--accent); font-size: .65rem; font-weight: 800; letter-spacing: .12em; }
-.section-heading p, .overview-head p, .export-card p, .empty-state p { margin-top: 6px; color: var(--muted); font-size: .88rem; }
+.section-heading p, .overview-head p, .empty-state p { margin-top: 6px; color: var(--muted); font-size: .88rem; }
 .section-heading, .overview-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; }
 
 .preset-block { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
@@ -76,7 +76,7 @@ button { cursor: pointer; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .field { display: grid; align-content: start; gap: 6px; }
 .field.full { grid-column: 1 / -1; }
-.field input, .field select, .manual-copy textarea { width: 100%; min-height: 43px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); }
+.field input, .field select { width: 100%; min-height: 43px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); }
 .field input, .field select { font-size: .94rem; font-variant-numeric: tabular-nums; background-color: var(--background); }
 .field select { appearance: none; cursor: pointer; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%); background-position: calc(100% - 17px) center, calc(100% - 12px) center; background-size: 5px 5px; background-repeat: no-repeat; }
 .field input[type=date] { accent-color: var(--accent); }
@@ -86,8 +86,7 @@ button { cursor: pointer; }
 .field input:hover, .field select:hover { border-color: var(--accent); }
 .field input::placeholder { color: var(--muted); opacity: .8; }
 .input-note { margin-top: 13px; }
-.history-actions, .export-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.history-actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.history-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .history-actions small { margin-left: auto; color: var(--muted); font-size: .72rem; }
 .button { min-height: 42px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: .82rem; font-weight: 700; }
 .button:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
@@ -207,13 +206,9 @@ tfoot th, tfoot td { position: sticky; bottom: 0; background: var(--pale); borde
 .versions-card .empty-revisions { flex: 1; display: grid; place-content: center; text-align: center; background: var(--background); }
 .versions-table :is(th, td) { padding: 2px 8px; }
 .overview-panel .disclaimer { margin: 0; }
+.disclaimer { margin: 12px 4px; color: var(--muted); font-size: .75rem; }
 .export-card { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .export-download { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
-.manual-copy { flex-basis: 100%; display: grid; gap: 8px; margin-top: 5px; }
-.manual-copy label { font-size: .8rem; font-weight: 700; }
-.manual-copy textarea { min-height: 150px; resize: vertical; font: .78rem/1.5 ui-monospace, monospace; }
-.manual-copy .text-button { justify-self: start; }
-.disclaimer { margin: 12px 4px; color: var(--muted); font-size: .75rem; }
 
 @media (width < 840px) {
   .app-layout { grid-template: "toggle" auto "tabs" auto "workspace" minmax(0, 1fr) / minmax(0, 1fr); }
